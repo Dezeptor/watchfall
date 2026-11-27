@@ -16,10 +16,11 @@ This repository contains everything you need to **install and run** Watchfall, p
 | Users | 1 admin + 1 user | unlimited |
 | Scheduled scans with e-mails | | ✓ |
 | Statistics and weekly summary e-mail | | ✓ |
+| Vulnerabilities: known vulnerabilities (NVD, CISA KEV) of the server software your hosts report, with e-mail alerts for actively exploited ones | | ✓ |
 | CI/CD pipeline endpoints | | ✓ |
 | Security: 2FA, password policy, login protection | ✓ | ✓ |
 
-Pro licences are checked offline; Watchfall never contacts us. Nothing is deleted when a licence ends. Pricing: coming soon.
+Pro licences are checked offline; Watchfall never contacts us. Nothing is deleted when a licence ends. Pricing: [watchfall.com/pricing](https://watchfall.com/pricing) (Pro checkout opens soon).
 
 Website: [watchfall.com](https://watchfall.com) · Contact: [contact@watchfall.com](mailto:contact@watchfall.com)
 

@@ -4,6 +4,13 @@ All notable changes to Watchfall. Each release section becomes the release notes
 
 ## [Unreleased]
 
+## [1.11.2] - 2026-11-27
+
+### Improved
+- In the Free edition, Settings → Licence and the About page have a "Get Watchfall Pro" button that opens the pricing page on watchfall.com.
+- The README's edition table now lists the Pro Vulnerabilities check, and links to the pricing page.
+- The Docker install guide explains why dashboards such as Portainer or Dockhand show the stack as "partial": the setup container `watchfall-setup` stops after its work, on purpose.
+
 ## [1.11.1] - 2026-11-27
 
 First public release (1.11.0 was built but not released, so its notes are included here): install files, documentation and release notes are at https://github.com/Dezeptor/watchfall, and the images can be downloaded without a login. Pro licences are not sold yet; the Free edition is complete and free to use.

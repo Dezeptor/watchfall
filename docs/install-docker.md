@@ -13,7 +13,7 @@ Watchfall runs as three containers: the database (`watchfall-db`, PostgreSQL 16)
 
 1. **Make a folder** and put `docker-compose.yml` from this repository in it. Nothing else is needed: no `.env` file, no passwords to make up.
 2. **Optional: adjust the settings** at the top of `docker-compose.yml` (the block marked "Your settings"): for example your address for password-reset e-mails (`PUBLIC_BASE_URL`) or the reverse proxy setting (`TRUST_PROXY`). The defaults work for a first try. To use another port than 3000, see the comment at the app's `ports:` line.
-3. **Start:** `docker compose up -d`. A small setup container, `watchfall-setup`, runs first: it prepares the data volumes, creates the database password and the scanner token, and stops. It then shows as **Exited (0), which is normal**. The stopped `watchfall-setup` container is **safe to delete** (`docker rm watchfall-setup`, or *Remove* in Portainer): it holds no data, and it is created again at the next `docker compose up -d`. Never delete the `watchfall_*` volumes: they hold your data and keys.
+3. **Start:** `docker compose up -d`. A small setup container, `watchfall-setup`, runs first: it prepares the data volumes, creates the database password and the scanner token, and stops. It then shows as **Exited (0), which is normal**. Dashboards such as Portainer or Dockhand may therefore show the Watchfall stack as *partial* or "3 of 4 running": that is expected, as long as `watchfall-app`, `watchfall-db` and `watchfall-scanner` are running. The setup container stops on purpose, so the extra rights it needs to prepare the volumes are not kept running. The stopped `watchfall-setup` container is **safe to delete** (`docker rm watchfall-setup`, or *Remove* in Portainer): it holds no data, and it is created again at the next `docker compose up -d`. Never delete the `watchfall_*` volumes: they hold your data and keys.
 4. Open `http://<server>:3000` and **create the first admin account** right away (until then, anyone who reaches the page can create it). You accept the [Watchfall Licence Terms](../LICENSE.md) here with a tick box; the acceptance is stored in your installation only. When an update brings new terms (and once after updating from a version before this step existed), admins are asked to accept them before they can continue; one acceptance covers the installation. Until then, API calls made with an admin account are refused too; regular users and scheduled scans keep working.
 
 When Watchfall is reachable by others, run it **behind HTTPS**; see [HTTPS / reverse proxy](#https--reverse-proxy) below.
@@ -41,7 +41,7 @@ Set them in the settings block at the top of `docker-compose.yml`, in your stack
 
 | Variable | Example | Meaning |
 |---|---|---|
-| `WATCHFALL_VERSION` | `1.11.1` | Release to run. `docker-compose.yml` of each release already names that release; set it only to run another one. |
+| `WATCHFALL_VERSION` | `1.11.2` | Release to run. `docker-compose.yml` of each release already names that release; set it only to run another one. |
 | `PORT` | `3000` | Port of the web UI (1024 or higher). |
 | `PUBLIC_BASE_URL` | `https://watchfall.example.com` | Needed for password-reset e-mails. |
 | `TRUST_PROXY` | `1` | Behind a reverse proxy: the number of proxies in front of Watchfall (one nginx = `1`; Cloudflare proxy + nginx = `2`), or the proxy's address / network (e.g. `172.18.0.0/16`, recommended for Traefik). See [HTTPS / reverse proxy](#https--reverse-proxy). |
