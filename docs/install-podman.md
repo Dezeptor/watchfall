@@ -8,7 +8,7 @@ Watchfall runs the same three containers as with Docker (database, app, scanner)
 2. Install a release (without a version: the newest one):
 
    ```bash
-   ./scripts/watchfall-podman.sh install 1.11.2
+   ./scripts/watchfall-podman.sh install 1.11.3
    ```
 
    This downloads the images from GitHub's container registry (`ghcr.io/dezeptor/watchfall`), creates `~/.config/watchfall/db.env` and `app.env` with generated passwords (private to you, never printed), creates the scanner token as a Podman secret, and installs the services. Nothing starts yet.
@@ -23,7 +23,7 @@ Watchfall runs **on demand**: it does not start at boot, so scheduled scans and 
 | Start / stop | `./scripts/watchfall-podman.sh start` / `stop` |
 | Status | `./scripts/watchfall-podman.sh status` |
 | Logs | `journalctl --user -u watchfall-app -n 100` |
-| Update | download the new release of this repository, then `./scripts/watchfall-podman.sh update 1.11.2` (the service files come from this folder) |
+| Update | download the new release of this repository, then `./scripts/watchfall-podman.sh update 1.11.3` (the service files come from this folder) |
 | Go back | the same with the older release and version |
 | Remove (keeps your data) | `./scripts/watchfall-podman.sh uninstall` |
 

@@ -4,6 +4,11 @@ All notable changes to Watchfall. Each release section becomes the release notes
 
 ## [Unreleased]
 
+## [1.11.3] - 2026-11-27
+
+### New
+- **API guide:** `docs/api.md` in the public repository explains the Pro REST API for build pipelines: signing in, starting a scan, reading the grade and findings, and a ready-made script that fails a build below a minimum grade.
+
 ## [1.11.2] - 2026-11-27
 
 ### Improved

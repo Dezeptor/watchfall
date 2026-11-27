@@ -17,7 +17,7 @@ This repository contains everything you need to **install and run** Watchfall, p
 | Scheduled scans with e-mails | | ✓ |
 | Statistics and weekly summary e-mail | | ✓ |
 | Vulnerabilities: known vulnerabilities (NVD, CISA KEV) of the server software your hosts report, with e-mail alerts for actively exploited ones | | ✓ |
-| CI/CD pipeline endpoints | | ✓ |
+| CI/CD pipeline endpoints ([API guide](docs/api.md)) | | ✓ |
 | Security: 2FA, password policy, login protection | ✓ | ✓ |
 
 Pro licences are checked offline; Watchfall never contacts us. Nothing is deleted when a licence ends. Pricing: [watchfall.com/pricing](https://watchfall.com/pricing) (Pro checkout opens soon).
@@ -32,6 +32,10 @@ Website: [watchfall.com](https://watchfall.com) · Contact: [contact@watchfall.c
 - **Rootless Podman** (e.g. SteamOS / any Linux): [docs/install-podman.md](docs/install-podman.md)
 
 Run Watchfall behind HTTPS when it is reachable by others.
+
+## API (Pro)
+
+Check TLS grades from your build pipelines: [docs/api.md](docs/api.md) shows how to sign in, start a scan, read the grade and fail a build below a minimum grade.
 
 ## Releases and updates
 
