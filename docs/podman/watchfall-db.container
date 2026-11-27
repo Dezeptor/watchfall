@@ -1,0 +1,22 @@
+[Unit]
+Description=Watchfall database (PostgreSQL 16)
+
+[Container]
+ContainerName=watchfall-db
+Image=docker.io/library/postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea
+Network=watchfall-backend.network
+Volume=watchfall-db.volume:/var/lib/postgresql/data
+# POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD
+EnvironmentFile=%h/.config/watchfall/db.env
+# TCP check, so the temporary socket-only server during first setup doesn't count as ready.
+HealthCmd=pg_isready -h 127.0.0.1
+HealthInterval=10s
+Notify=healthy
+
+[Service]
+Restart=on-failure
+# First start may include image download and database initialisation.
+TimeoutStartSec=300
+
+# No [Install] section: Watchfall starts on demand (watchfall-app pulls this in).
+# To start it at login instead, add:  [Install]  WantedBy=default.target

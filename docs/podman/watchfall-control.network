@@ -1,0 +1,4 @@
+# App -> scanner job API only; no outside access.
+[Network]
+NetworkName=watchfall-control
+Internal=true

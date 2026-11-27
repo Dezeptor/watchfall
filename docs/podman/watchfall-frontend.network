@@ -1,0 +1,3 @@
+# Published web port and outgoing email for the app.
+[Network]
+NetworkName=watchfall-frontend

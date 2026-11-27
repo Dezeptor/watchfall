@@ -1,0 +1,38 @@
+[Unit]
+Description=Watchfall web app
+Requires=watchfall-db.service watchfall-scanner.service
+After=watchfall-db.service watchfall-scanner.service
+
+[Container]
+ContainerName=watchfall-app
+Image=localhost/watchfall-app:latest
+Pull=never
+Network=watchfall-frontend.network
+Network=watchfall-backend.network
+Network=watchfall-control.network
+# Reachable from this machine only. To offer it on your LAN, change to
+# PublishPort=3000:3000 (only on a trusted network, ideally behind HTTPS).
+PublishPort=127.0.0.1:3000:3000
+# Runs as the image's non-root `node` user (uid 1000); :U hands the volumes to it.
+Volume=watchfall-reports.volume:/reports:U
+Volume=watchfall-data.volume:/app-data:U
+ReadOnly=true
+Tmpfs=/tmp:rw,noexec,nosuid,nodev,size=64m
+DropCapability=ALL
+NoNewPrivileges=true
+Secret=watchfall_scanner_token,type=mount,target=scanner_token,mode=0400,uid=1000
+# DB_PASSWORD, JWT_SECRET, TOTP_ENCRYPTION_KEY, optional PUBLIC_BASE_URL / SMTP etc.
+EnvironmentFile=%h/.config/watchfall/app.env
+Environment=PORT=3000 REPORTS_DIR=/reports DATA_DIR=/app-data
+Environment=DB_HOST=watchfall-db DB_PORT=5432
+Environment=SCANNER_URL=http://watchfall-scanner:8080 SCANNER_TOKEN_FILE=/run/secrets/scanner_token
+
+[Service]
+Restart=on-failure
+
+# No [Install] section: Watchfall starts on demand
+# (`scripts/watchfall-podman.sh start`).
+# To start it automatically at login instead, add:
+#   [Install]
+#   WantedBy=default.target
+# and for running while logged out: loginctl enable-linger $USER

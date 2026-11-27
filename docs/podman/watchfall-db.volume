@@ -1,0 +1,3 @@
+[Volume]
+# Same name as the Docker Compose volume.
+VolumeName=watchfall_db_data

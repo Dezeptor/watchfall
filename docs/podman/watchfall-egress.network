@@ -1,0 +1,3 @@
+# Scanner -> scan targets on the internet.
+[Network]
+NetworkName=watchfall-egress

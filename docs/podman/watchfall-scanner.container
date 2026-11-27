@@ -1,0 +1,28 @@
+[Unit]
+Description=Watchfall scanner service (testssl.sh)
+
+[Container]
+ContainerName=watchfall-scanner
+Image=localhost/watchfall-scanner:latest
+Pull=never
+# Egress first so internet name lookups use a DNS server that forwards them.
+Network=watchfall-egress.network
+Network=watchfall-control.network
+ReadOnly=true
+Tmpfs=/tmp:rw,noexec,nosuid,nodev,size=1g,mode=1777
+DropCapability=ALL
+NoNewPrivileges=true
+PidsLimit=512
+RunInit=true
+PodmanArgs=--memory 2g --cpus 2
+Secret=watchfall_scanner_token,type=mount,target=scanner_token,mode=0400,uid=1000
+Environment=SCANNER_TOKEN_FILE=/run/secrets/scanner_token
+Environment=SCAN_TIMEOUT_MINUTES=30
+HealthCmd=/usr/local/bin/node -e "require('http').get('http://127.0.0.1:8080/healthz', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"
+HealthInterval=15s
+
+[Service]
+Restart=on-failure
+TimeoutStopSec=30
+
+# No [Install] section: started on demand together with watchfall-app.

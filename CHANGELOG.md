@@ -1,0 +1,117 @@
+# Changelog
+
+All notable changes to Watchfall. Each release section becomes the release notes on https://github.com/Dezeptor/watchfall/releases (the release workflow copies the section whose heading matches the version tag). Write for customers: what changed for them, in plain language.
+
+## [Unreleased]
+
+## [1.11.1] - 2026-11-27
+
+First public release (1.11.0 was built but not released, so its notes are included here): install files, documentation and release notes are at https://github.com/Dezeptor/watchfall, and the images can be downloaded without a login. Pro licences are not sold yet; the Free edition is complete and free to use.
+
+### Changed
+- **Licence Terms and Privacy Policy, version 1.0 (valid from 24 November 2026):** the final texts. They name the licensor (Kim Sjeltoft, trading as hikyard, CVR 46942922), sell Pro through the merchant of record identified at checkout, explain that vulnerability findings can contain false positives or false negatives, and set retention periods. Existing installations are not asked to accept them again. The About page names the licensor too.
+
+### New
+- **Source code of open-source components:** each release now comes with a download, `watchfall-<version>-gpl-source.tar.gz`, that holds the exact source code of the GPL and LGPL components in the Watchfall images (for example bash, busybox and testssl.sh), with the build recipes used. Each image also contains the list of its components in machine-readable form (`/usr/share/doc/watchfall/third-party-components.json`), and its third-party notices now include the acknowledgements the OpenSSL licence requires.
+
+## [1.10.0] - 2026-11-24
+
+### New
+- **Statistics (Pro):** the Statistics page shows much more:
+  - **Hosts per grade:** click a grade in Grade Distribution to see which hosts have it; each host opens its latest report.
+  - **Grades that got worse:** hosts whose grade dropped in the last 30 days, with the old and new grade, plus a tile at the top of the page.
+  - **Not scanned lately:** hosts with no scan for 30 days or more, each with a "Scan now" button, plus a tile.
+  - **Score over time:** a chart of the average score per day over the last 7, 30 or 90 days, with a table view.
+  - **Certificates expiring:** how many certificates have expired or end within 7, 30 or 90 days; click a count to see which.
+  - **Software overview:** the software versions the Vulnerabilities check found, how many hosts run each one and whether they are possibly affected or actively exploited.
+- **API:** `GET /api/statistics` returns the new fields `gradeChanges`, `scoreTrend`, `today` and `certExpiry` (see the API reference).
+
+### Changed
+- Grades T (certificate not trusted) and M (certificate name does not match) now count as worse than F and as 0 points in the average score. Before, these hosts were left out, which made the average look better than it was.
+- The "Average Score" box leaves out hosts whose reports were deleted and notes that it counts the hosts scanned in each period.
+- "Refresh" on the Statistics page also reloads the vulnerability data.
+
+## [1.9.0] - 2026-11-23
+
+### New
+- **Vulnerabilities (Pro):** many servers say which software and version they run, for example "Server: Apache/2.4.49". Watchfall now recognises Apache HTTP Server, Apache Tomcat, nginx, Microsoft IIS, PHP and OpenSSL in the replies a scan already gets (no extra traffic) and compares the version with a list of known vulnerabilities from NVD and CISA's Known Exploited Vulnerabilities catalogue. Results are "possibly affected", based on the reported version only, and never change the TLS grade; vulnerabilities attackers are known to use are tagged "Actively exploited". You see them on the new Vulnerabilities page, in a dashboard tile and column, in each report, and in Pro HTML exports and report e-mails. "About known vulnerabilities" on that page explains the check. In the Free edition the page shows what the feature does.
+- **Vulnerability list:** a signed copy of the list comes with every Watchfall version. In Pro, admins can let Watchfall download the newest list from GitHub after each start and once a day (Settings → Vulnerability list, off by default); the download sends no scan data or results. While the download is on, "Update now" fetches the list right away.
+- **Vulnerability alerts (Pro, on by default):** after a scan finds an actively exploited vulnerability that was not reported for that host before, Watchfall e-mails the default recipient set under Settings → Email. Each vulnerability is reported once per host. The switch is under Settings → Vulnerability list.
+- **How scanning works:** a short explanation of what a scan checks, where it runs and what happens with your data, opened from the dashboard and the About page.
+- **Licence terms:** when you create the first admin account, you accept the Watchfall Licence Terms with a tick box; the terms are linked and can be read in Watchfall at `/terms`. After this update, and whenever a release brings new terms, admins are asked once to accept them before they can continue; one acceptance covers the installation. Until then, API or CI/CD calls made with an admin account are refused too; regular users and scheduled scans keep working. The About page shows which version was accepted, when and by whom. The acceptance is stored only in your installation; nothing is sent to us.
+- **Third-party licences inside the images:** both images now contain `/usr/share/doc/watchfall/` with the licence terms, the source-code offer for GPL components, a list of every third-party component with its version, licence and a link to its source code, and the full licence texts. See `docs/gpl-source-offer.md` for how to read it.
+
+### Improved
+- Saving the settings keeps you on the Settings page, with a "Settings saved." confirmation.
+- In the Free edition, a refused new hostname, user or certificate monitor (over the Free limits) is now noted on the Logs page.
+- Backups now include the history of sent vulnerability alerts, so a restored installation does not send them again.
+- The About page names the company behind Watchfall, Hikyard, and links in the licence terms are clickable.
+- The dashboard's five summary tiles fit in one row on wide screens, and the browser no longer fills the hostname search with saved logins.
+
+### Fixed
+- Log entries written at the same moment could overwrite each other on the Logs page; now none are lost.
+
+### Changed
+- The images now come from GitHub's container registry, `ghcr.io/dezeptor/watchfall`, instead of Docker Hub. To update an existing installation, use the new `docker-compose.yml` (or change the three image lines to `ghcr.io/dezeptor/watchfall:...`), then `docker compose pull && docker compose up -d`. Your data stays as it is. Podman installs: get the new `scripts/watchfall-podman.sh`, then run `update`.
+
+## [1.8.1] - 2026-11-12
+
+### Improved
+- On phones and tablets the menu is now a slim top bar with a menu button; the page starts right under it.
+
+## [1.8.0] - 2026-11-12
+
+### New
+- **Encrypted backup:** admins can download a backup of everything in Watchfall (users and their 2FA, settings, schedules, certificate monitors, statistics, the licence and all reports) under Settings → Backup. The file is protected with a passphrase you choose. It contains every user's password hash and 2FA secret, the e-mail password and your licence, so use a strong passphrase you use nowhere else and keep it apart from the file; the passphrase cannot be recovered. Available in Free and Pro.
+- **Restore a backup:** admins can restore a backup under Settings → Backup → Restore backup. It replaces all data of this Watchfall (users, settings, schedules, certificate monitors, statistics, the licence and all reports) with the backup's, after checking the whole file first: a wrong passphrase or a damaged file changes nothing. Backups from the same or an older Watchfall version can be restored. Running scans are cancelled, and everyone must sign in again afterwards. To move Watchfall to a new server: install the same or a newer version there, create an admin, then restore the backup; the licence comes along. Available in Free and Pro.
+- **Update notice (optional, off by default):** admins can let Watchfall check once a day whether a newer release exists (Settings → Updates). It asks GitHub for the latest Watchfall release; nothing about your installation is sent. A banner then shows the new version with a link to its release notes.
+
+### Improved
+- Releases, install files and release notes are prepared for publication at https://github.com/Dezeptor/watchfall (public from 1.11.1).
+- The sign-in cookie is HTTPS-only automatically when Watchfall is reached over HTTPS (e.g. behind Traefik); standard security headers; HTTPS guide.
+- **Install with just `docker-compose.yml`:** passwords and keys are created automatically on the first start, so no `.env` file, no `secrets/` folder and no commands are needed: download the file, optionally adjust the settings at its top, run `docker compose up -d`, create the admin. It also works when pasted into Portainer, Synology or Unraid. Users now stay signed in after a restart even without your own `JWT_SECRET`. Updating from 1.7.x: replace `docker-compose.yml` and keep your `.env`; the settings listed in `docker-compose.yml` still come from it (database, 2FA and the usual settings keep working), anything else in it no longer reaches Watchfall, and the `secrets/` folder is no longer used. 2FA no longer depends on the database password: the key is saved at the first start. Database and app now restart automatically after a reboot; an optional `TZ` setting sets the time zone. The new `docker-compose.yml` needs Watchfall 1.8.0 or newer. A small setup container, `watchfall-setup`, runs at each start and then stops; "Exited (0)" is normal, and the stopped container is safe to delete.
+
+## [1.7.1] - 2026-11-06
+
+### Improved
+- Removed an unused library and updated the scheduler library; the build no longer shows warnings about outdated packages.
+
+## [1.7.0] - 2026-11-06
+
+### New
+- **ARM 64-bit support:** the images now run on Intel/AMD and 64-bit ARM servers, for example a Raspberry Pi 4/5 with a 64-bit OS (verified on a Raspberry Pi 4).
+
+### Improved
+- Newer base images, including testssl.sh 3.2.5.
+
+## [1.6.0] - 2026-11-06
+
+### New
+- Sign in with your **username or e-mail address**.
+- Reports show **how long the scan took**, and offer a "Download raw report" link instead of the raw JSON at the bottom.
+
+### Improved
+- There is always at least one admin, even if two admins change roles at the same moment.
+- The certificate check also runs shortly after Watchfall starts.
+- Error messages no longer show internal technical details.
+- Dates follow your date-format setting everywhere, including "once" schedules, right after saving.
+
+## [1.5.0] - 2026-11-04
+
+### New
+- **Install from Docker Hub:** `docker compose up -d` downloads ready-made images; choose the version with `WATCHFALL_VERSION`. Rootless Podman install and update scripts download releases too.
+- **Free and Pro editions:** Free covers manual scans, reports, certificate monitors and all security features (5 hostnames, 5 certificate monitors, 1 admin + 1 user). A Pro licence (Settings → Licence, checked offline) adds scheduled scans, statistics and weekly e-mails, the CI/CD endpoints and higher limits. Nothing is ever deleted when a licence ends; admins are reminded before it expires.
+
+### Fixed
+- The DD-MM-YYYY date format can now be saved and is used everywhere.
+
+## [1.4.0] - 2026-10-30
+
+First release published as Docker images.
+
+### New
+- New dark design for the dashboard, report page and exports.
+- Schedule cards with pause and "run now", local-time schedules and a 2FA code screen at sign-in.
+
+### Fixed
+- Grades are taken directly from testssl.sh's overall grade, including its caps.

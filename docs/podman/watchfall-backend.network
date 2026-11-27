@@ -1,0 +1,4 @@
+# App <-> database only; no outside access.
+[Network]
+NetworkName=watchfall-backend
+Internal=true
