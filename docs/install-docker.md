@@ -41,7 +41,7 @@ Set them in the settings block at the top of `docker-compose.yml`, in your stack
 
 | Variable | Example | Meaning |
 |---|---|---|
-| `WATCHFALL_VERSION` | `1.11.3` | Release to run. `docker-compose.yml` of each release already names that release; set it only to run another one. |
+| `WATCHFALL_VERSION` | `1.12.0` | Release to run. `docker-compose.yml` of each release already names that release; set it only to run another one. |
 | `PORT` | `3000` | Port of the web UI (1024 or higher). |
 | `PUBLIC_BASE_URL` | `https://watchfall.example.com` | Needed for password-reset e-mails. |
 | `TRUST_PROXY` | `1` | Behind a reverse proxy: the number of proxies in front of Watchfall (one nginx = `1`; Cloudflare proxy + nginx = `2`), or the proxy's address / network (e.g. `172.18.0.0/16`, recommended for Traefik). See [HTTPS / reverse proxy](#https--reverse-proxy). |

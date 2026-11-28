@@ -4,6 +4,15 @@ All notable changes to Watchfall. Each release section becomes the release notes
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-11-28
+
+### New
+- **API keys (Pro):** build pipelines no longer need a user account. An admin creates a named API key under Settings → API access, chooses how long it is valid (90 days, 1 year or no expiry) and copies it into the pipeline's secrets; Watchfall shows the key only once. A key can only start scans and read grades, findings and the scan list, nothing else. Up to 20 keys; the list shows when each one was last used, and a key can be revoked at any time. A key keeps working when the admin who created it is deleted; revoke keys you no longer want. One key can start up to 120 scans an hour. The API guide now uses a key in its example script, which also prints Watchfall's own message when a call is refused. Backups include the keys (only in a form that cannot be turned back into the key). Restoring a backup brings back the keys it contained, also ones revoked after the backup was made: the restore dialog says how many keys were restored, so you can revoke those again under Settings → API access.
+
+### Improved
+- The API guide (`docs/api.md`) is rewritten to be easier to follow: a three-step quick start, a ready-made script, and what to do for each error message.
+- The API documentation page (`/api/docs`) no longer remembers a pasted token or key in the browser.
+
 ## [1.11.3] - 2026-11-27
 
 ### New
