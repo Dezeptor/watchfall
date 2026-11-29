@@ -22,7 +22,7 @@ For components distributed under GPLv3 in a Watchfall image made available for d
 
 For GPLv2 components, in addition to the online source bundle, the following written offer applies:
 
-For at least three years after we last distribute a given Watchfall image, we will provide anyone who asks with the complete corresponding source code of the GPL and LGPL components in that image, on a commonly used medium, for no more than the cost of physically performing the distribution. This applies also if a link above stops working. Contact: **contact@watchfall.com**. Please name the image tag (for example `scanner-1.11.1`).
+For at least three years after we last distribute a given Watchfall image, we will provide anyone who asks with the complete corresponding source code of the GPL and LGPL components in that image, on a commonly used medium, for no more than the cost of physically performing the distribution. This applies also if a link above stops working. Contact: **contact@watchfall.com**. Please name the image tag (for example `scanner-1.2.3`, with your release number).
 
 ## Third-party notices
 
@@ -32,10 +32,10 @@ Every image contains the folder `/usr/share/doc/watchfall/` with:
 - `licenses/`: the full text of every licence named in that list, including the copyright and attribution notices they carry.
 - `LICENSE.md` (the Watchfall Licence Terms) and this file.
 
-To read the list without starting Watchfall, for example for the scanner image of release 1.11.1:
+To read the list without starting Watchfall, for example for the scanner image of the newest release (replace `latest` with a release number such as `1.2.3` for another one):
 
 ```
-docker run --rm --entrypoint cat ghcr.io/dezeptor/watchfall:scanner-1.11.1 /usr/share/doc/watchfall/THIRD-PARTY-NOTICES.md
+docker run --rm --entrypoint cat ghcr.io/dezeptor/watchfall:scanner-latest /usr/share/doc/watchfall/THIRD-PARTY-NOTICES.md
 ```
 
 ## OpenSSL 1.0.2

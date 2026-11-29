@@ -5,11 +5,13 @@ Watchfall runs the same three containers as with Docker (database, app, scanner)
 ## Install (one time)
 
 1. Download this repository (or at least `scripts/watchfall-podman.sh` and the `docs/podman/` folder, keeping that layout) and open a normal terminal in its folder.
-2. Install a release (without a version: the newest one):
+2. Install the newest release:
 
    ```bash
-   ./scripts/watchfall-podman.sh install 1.12.0
+   ./scripts/watchfall-podman.sh install
    ```
+
+   To install a specific release instead, add its number from the [release notes](https://github.com/Dezeptor/watchfall/releases), e.g. `install 1.2.3`.
 
    This downloads the images from GitHub's container registry (`ghcr.io/dezeptor/watchfall`), creates `~/.config/watchfall/db.env` and `app.env` with generated passwords (private to you, never printed), creates the scanner token as a Podman secret, and installs the services. Nothing starts yet.
 3. Start it: `./scripts/watchfall-podman.sh start`, then open http://localhost:3000 and create the admin account.
@@ -23,8 +25,8 @@ Watchfall runs **on demand**: it does not start at boot, so scheduled scans and 
 | Start / stop | `./scripts/watchfall-podman.sh start` / `stop` |
 | Status | `./scripts/watchfall-podman.sh status` |
 | Logs | `journalctl --user -u watchfall-app -n 100` |
-| Update | download the new release of this repository, then `./scripts/watchfall-podman.sh update 1.12.0` (the service files come from this folder) |
-| Go back | the same with the older release and version |
+| Update | download the new release of this repository, then `./scripts/watchfall-podman.sh update` (the newest release; the service files come from this folder) |
+| Go back | download the older release of this repository, then `./scripts/watchfall-podman.sh update <its number>` |
 | Remove (keeps your data) | `./scripts/watchfall-podman.sh uninstall` |
 
 Old images stay on disk for going back offline; remove unused ones with `podman image prune`.

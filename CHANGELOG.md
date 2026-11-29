@@ -4,6 +4,12 @@ All notable changes to Watchfall. Each release section becomes the release notes
 
 ## [Unreleased]
 
+## [1.12.1] - 2026-11-29
+
+### Improved
+- Watchfall accepts Pro licences issued by the Watchfall shop (a second signing key), in preparation for online sales. Existing licences keep working.
+- The install guides no longer name a fixed version: the Podman commands `install` and `update` take the newest release by default, so the guides are never out of date.
+
 ## [1.12.0] - 2026-11-28
 
 ### New
