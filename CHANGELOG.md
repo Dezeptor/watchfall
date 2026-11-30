@@ -4,6 +4,11 @@ All notable changes to Watchfall. Each release section becomes the release notes
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-11-30
+
+### New
+- **Schedules for several hostnames (Pro):** a schedule can now scan all your hostnames, or the ones you pick from a list with a search box, instead of just one. "All hostnames" always includes the sites you added since (up to 500 sites per round; any more are listed as skipped). These schedules run daily, weekly, monthly or once, not hourly. Each run scans every site, using your setting for how many scans run at once, and the form shows roughly how long that takes. The Schedules page shows the progress of a running round and, afterwards, how many sites have an A or better, got worse or failed, with a list of every result that links to its report. You can choose to get **one summary e-mail after each round** (off unless you tick it): always, only when a site is at or below a grade you choose, or only when a site got worse or a scan failed. It lists what needs attention first, and which certificates end within 30 days. Schedules for one hostname work exactly as before. Backups include the round results.
+
 ## [1.12.1] - 2026-11-29
 
 ### Improved
