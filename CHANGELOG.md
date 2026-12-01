@@ -4,6 +4,16 @@ All notable changes to Watchfall. Each release section becomes the release notes
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-01
+
+Watchfall Pro can now be bought online.
+
+### New
+- **Buy Pro / Renew Pro button** in Settings → Licence: opens the Watchfall shop in a new tab with your installation ID filled in, so you never type it. After payment the licence file arrives by e-mail; install it on the same page. The button shows in the Free edition and while a renewal is due, and is hidden while Pro runs normally (the yearly subscription renews by itself).
+
+### Changed
+- **Privacy Policy, version 1.1 (valid from 1 December 2026):** names the merchant of record that sells Watchfall Pro, Polar Software, Inc. (USA), and says that the Buy Pro button fills in your installation ID.
+
 ## [1.13.0] - 2026-11-30
 
 ### New

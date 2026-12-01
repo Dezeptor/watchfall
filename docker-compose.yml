@@ -62,7 +62,7 @@ services:
   # reach the internet (to scan) and the app's private scan-control network,
   # but not the database.
   scanner:
-    image: ghcr.io/dezeptor/watchfall:scanner-${WATCHFALL_VERSION:-1.13.0}
+    image: ghcr.io/dezeptor/watchfall:scanner-${WATCHFALL_VERSION:-1.14.0}
     container_name: watchfall-scanner
     depends_on:
       volume-init:
@@ -104,7 +104,7 @@ services:
   # Deleting the stopped container is safe (it is recreated at the next up);
   # never delete the watchfall_* volumes.
   volume-init:
-    image: ghcr.io/dezeptor/watchfall:app-${WATCHFALL_VERSION:-1.13.0}
+    image: ghcr.io/dezeptor/watchfall:app-${WATCHFALL_VERSION:-1.14.0}
     container_name: watchfall-setup
     user: "0:0"
     entrypoint: ["/usr/local/bin/node", "/app/lib/volume-init.js"]
@@ -132,7 +132,7 @@ services:
     restart: "no"
 
   app:
-    image: ghcr.io/dezeptor/watchfall:app-${WATCHFALL_VERSION:-1.13.0}
+    image: ghcr.io/dezeptor/watchfall:app-${WATCHFALL_VERSION:-1.14.0}
     container_name: watchfall-app
     restart: unless-stopped
     depends_on:

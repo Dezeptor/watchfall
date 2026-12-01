@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Version 1.0, valid from 24 November 2026**
+**Version 1.1, valid from 1 December 2026**
 
 This policy explains which personal data we process in connection with Watchfall, our website and our shop, and what rights you have.
 
@@ -20,9 +20,9 @@ Watchfall runs on **your** servers. Everything you put into it, such as user acc
 
 ## 3. Buying Pro
 
-Pro is sold through **the merchant of record identified at checkout** (currently planned: Paddle.com Market Limited). The merchant of record processes your payment details, billing address and VAT information as an independent controller under its own privacy policy. We never see your full payment details.
+Pro is sold through **the merchant of record identified at checkout** (currently: Polar Software, Inc., USA). The merchant of record processes your payment details, billing address and VAT information as an independent controller under its own privacy policy. We never see your full payment details.
 
-From the merchant of record we receive the order data we need: your name, company, e-mail address, country, VAT or other registration number (if given), the product and price, and the **installation ID** you enter so that we can issue your licence file.
+From the merchant of record we receive the order data we need: your name, company, e-mail address, country, VAT or other registration number (if given), the product and price, and the **installation ID** of your Watchfall, which the Buy Pro button fills in automatically, so that we can issue your licence file.
 
 - **Purpose:** to issue and renew your licence, handle refunds, send you notices about your licence and the Licence Terms, and provide support.
 - **Legal basis:** if you personally are the customer, performance of our contract with you (GDPR Art. 6(1)(b)); if you are a contact person for a business or organisation, our legitimate interest in managing the customer relationship and the licence (Art. 6(1)(f)); and our legal duty to keep accounting records (Art. 6(1)(c), Danish Bookkeeping Act).
