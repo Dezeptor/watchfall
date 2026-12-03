@@ -4,6 +4,20 @@ All notable changes to Watchfall. Each release section becomes the release notes
 
 ## [Unreleased]
 
+## [1.15.0] - 2026-12-03
+
+A clearer view of certificate expiry, and an honest result for sites that offer no secure connection.
+
+### New
+- **Certificates card on the dashboard:** the 5 certificates that expire soonest, from your Cert Monitor hosts and your scanned hostnames, each with "N days left" and a coloured bar of the days left (a full bar is 90 days or more). The colour follows the host's Cert Monitor alert thresholds (amber at the warning threshold, red at the critical one; 25 and 10 days for scanned hosts without a monitor). The "Show dates" switch shows the exact expiry dates (remembered in your browser); "All certificates" opens Cert Monitor.
+
+### Improved
+- **Cert Monitor page:** one list sorted by days left, most urgent first, with the same days-left text and bar per hostname, and columns for the expiry date and the alert thresholds.
+- **No secure connection is no longer hidden as N/A:** when Watchfall reaches a server but no encrypted connection is possible (for example a server that only offers outdated 3DES encryption, which modern browsers refuse), the result is now **NO TLS**, shown in red, counted as failing and as the worst result in statistics, e-mails and "grades that got worse". The report explains why. The dashboard and existing reports show it straight away; Statistics, "grades that got worse" and e-mails count it from the next scan of that site. N/A remains for scans without a result, for example when the site could not be reached at all.
+- **About page:** the Engine card is tidier, and the vulnerability data notices (CISA KEV, NVD) have their own card.
+- The README on GitHub shows screenshots of the dashboard, a scan report, statistics and vulnerabilities, and says how to buy Pro.
+- The Privacy Policy says where its current version is published in the same words as watchfall.com (no change in content).
+
 ## [1.14.0] - 2026-12-01
 
 Watchfall Pro can now be bought online.

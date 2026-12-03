@@ -57,4 +57,4 @@ We do not use automated decision-making or profiling.
 
 ## 8. Changes
 
-We may update this policy, for example when we add or replace services. The current version is always published in this repository and on watchfall.com.
+We may update this policy, for example when we add or replace services. The current version is always published in the Watchfall repository on GitHub and on watchfall.com.

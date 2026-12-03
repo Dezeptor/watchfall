@@ -166,7 +166,7 @@ curl -sS -H "Authorization: Bearer $WF_API_KEY" "$WF/api/grade/www.example.com"
 | Findings | `GET /api/report/<hostname>/severity/<level>` | The grade plus `findings` at or above `level`; each has `id`, `severity` and `finding` |
 
 - `severity` / `level`: `LOW`, `MEDIUM`, `HIGH` or `CRITICAL`, the lowest finding level that is kept or shown.
-- Grades from best to worst: `A+`, `A`, `A-`, `B`, `C`, `D`, `E`, `F`, then `T` (certificate not trusted) and `M` (certificate name does not match). `N/A` means no grade could be read.
+- Grades from best to worst: `A+`, `A`, `A-`, `B`, `C`, `D`, `E`, `F`, then `T` (certificate not trusted), `M` (certificate name does not match) and `NO TLS` (no secure connection possible: Watchfall reached the server, but it only offers encryption that modern browsers refuse, such as 3DES, or it does not speak TLS on this port). `N/A` means no grade could be read. The script above fails the build for `NO TLS` and `N/A`, like for any grade below your minimum.
 - Every endpoint with all details is in the interactive documentation of your own Watchfall: `https://<your-watchfall>/api/docs`.
 
 ### Alternative: sign in as a user instead of a key

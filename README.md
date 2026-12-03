@@ -6,6 +6,25 @@ Watchfall is a self-hosted dashboard that scans your websites' TLS/SSL configura
 
 This repository contains everything you need to **install and run** Watchfall, plus the release notes. The images are on GitHub's container registry: [`ghcr.io/dezeptor/watchfall`](https://github.com/users/Dezeptor/packages/container/package/watchfall).
 
+![Watchfall dashboard: hostnames with their grades, grade distribution and certificate expiry](docs/screenshots/dashboard.png)
+
+<details>
+<summary><b>More screenshots:</b> scan report, statistics, vulnerabilities</summary>
+
+**Scan report:** the grade, the score breakdown, the certificate, the findings and the protocols.
+
+![Watchfall scan report for one hostname with grade A+](docs/screenshots/report.png)
+
+**Statistics (Pro):** grades across all hosts, expiring certificates and the software your hosts reveal.
+
+![Watchfall statistics page](docs/screenshots/statistics.png)
+
+**Vulnerabilities (Pro):** known vulnerabilities of the server software your hosts report.
+
+![Watchfall vulnerabilities page](docs/screenshots/vulnerabilities.png)
+
+</details>
+
 ## Editions
 
 | | Free | Pro (yearly licence per installation) |
@@ -20,7 +39,7 @@ This repository contains everything you need to **install and run** Watchfall, p
 | CI/CD pipeline endpoints ([API guide](docs/api.md)) | | ✓ |
 | Security: 2FA, password policy, login protection | ✓ | ✓ |
 
-Pro licences are checked offline; Watchfall never contacts us. Nothing is deleted when a licence ends. Pricing: [watchfall.com/pricing](https://watchfall.com/pricing) (Pro checkout opens soon).
+Pro licences are checked offline; Watchfall never contacts us. Nothing is deleted when a licence ends. Pricing and buying: [watchfall.com/pricing](https://watchfall.com/pricing), or **Settings → Licence → Buy Pro** in Watchfall.
 
 Website: [watchfall.com](https://watchfall.com) · Contact: [contact@watchfall.com](mailto:contact@watchfall.com)
 
