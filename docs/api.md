@@ -120,7 +120,7 @@ If Watchfall refuses a request, the script stops with Watchfall's own message, f
 
 ## Good to know about API keys
 
-- **A key can only do what this guide shows:** start scans and read the scan list, grades and findings. It cannot sign in to the dashboard, change settings or see anything else.
+- **A key can only do what this guide shows:** start scans and read the scan list, grades, findings and certificate expiry. It cannot sign in to the dashboard, change settings or see anything else.
 - **Shown once.** Watchfall stores only a fingerprint of the key, so nobody can display it again, not even an admin. If you lose a key, revoke it and create a new one.
 - **Validity:** 90 days, 1 year or no expiry, chosen when you create the key.
 - **Limits:** up to 20 keys, and up to 120 scans per hour per key.
@@ -164,6 +164,29 @@ curl -sS -H "Authorization: Bearer $WF_API_KEY" "$WF/api/grade/www.example.com"
 | Scan list | `GET /api/scans` | `{"scans": [...]}`; a scan's `status` is `running`, then `completed`, `failed` or `cancelled` |
 | Latest grade | `GET /api/grade/<hostname>` | `{"hostname", "grade", "reportId", "scannedAt"}`; `404` if never scanned |
 | Findings | `GET /api/report/<hostname>/severity/<level>` | The grade plus `findings` at or above `level`; each has `id`, `severity` and `finding` |
+| Certificate days left | `GET /api/cert/<hostname>/days-left` | `{"hostname", "daysLeft", "expired", "checkedAt"}`; `daysLeft` is negative when expired |
+| Certificate expiry date | `GET /api/cert/<hostname>/expiry-date` | `{"hostname", "expires", "expired", "checkedAt"}` |
+
+## Certificate expiry for monitoring tools
+
+Watchfall answers from the certificate it saw at the site's latest scan (`checkedAt` says when that scan ran); it does not contact the site for this. Scan the site regularly, for example with a schedule, so the answer stays fresh. `404` means Watchfall has no certificate for that hostname yet.
+
+```bash
+# Days left, as JSON
+curl -sS -H "Authorization: Bearer $WF_API_KEY" "$WF/api/cert/www.example.com/days-left"
+
+# Fail when fewer than 14 days are left: the answer is 422 (curl -f makes the command fail)
+curl -sSf -H "Authorization: Bearer $WF_API_KEY" "$WF/api/cert/www.example.com/days-left?minDays=14"
+
+# Only the number, e.g. 69: handy for Uptime Kuma, Home Assistant or a shell script
+curl -sS -H "Authorization: Bearer $WF_API_KEY" "$WF/api/cert/www.example.com/days-left?format=text"
+
+# The expiry date only, e.g. 2027-02-10T08:08:00.000Z
+curl -sS -H "Authorization: Bearer $WF_API_KEY" "$WF/api/cert/www.example.com/expiry-date?format=text"
+```
+
+- `minDays` works on `days-left` only, from 0 to 3650. An expired certificate always fails it. With `minDays` the JSON answer also has `"minDays"` and `"ok"`.
+- `format=text` gives only the value; status codes stay the same, and errors are still JSON.
 
 - `severity` / `level`: `LOW`, `MEDIUM`, `HIGH` or `CRITICAL`, the lowest finding level that is kept or shown.
 - Grades from best to worst: `A+`, `A`, `A-`, `B`, `C`, `D`, `E`, `F`, then `T` (certificate not trusted), `M` (certificate name does not match) and `NO TLS` (no secure connection possible: Watchfall reached the server, but it only offers encryption that modern browsers refuse, such as 3DES, or it does not speak TLS on this port). `N/A` means no grade could be read. The script above fails the build for `NO TLS` and `N/A`, like for any grade below your minimum.

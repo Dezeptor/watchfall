@@ -2,7 +2,19 @@
 
 All notable changes to Watchfall. Each release section becomes the release notes on https://github.com/Dezeptor/watchfall/releases (the release workflow copies the section whose heading matches the version tag). Write for customers: what changed for them, in plain language.
 
-## [Unreleased]
+## [1.16.0] - 2026-12-04
+
+Easier certificate monitoring, and certificate expiry for your own tools through the API.
+
+### New
+- **Easier certificate monitoring:** pick a scanned hostname from a list when you add a Cert Monitor, add monitors for several hostnames at once (with search and Select all), or start one from a hostname's Actions menu on the dashboard ("Monitor certificate"). In the Free edition the dialog shows how many of the 5 monitors are left.
+- **Certificate expiry in the API (Pro):** two new API calls give the days left (`/api/cert/<hostname>/days-left`) or the expiry date (`/api/cert/<hostname>/expiry-date`) of a site's certificate, from Watchfall's latest scan of it. Add `?minDays=14` to make the call fail when fewer days are left, or `?format=text` to get only the plain value, for tools such as Uptime Kuma or Home Assistant. They work with API keys; see the API guide.
+
+### Improved
+- The alert e-mail field of a Cert Monitor now accepts only e-mail addresses (up to 20, separated by commas).
+
+### Fixed
+- The "NO TLS" label under the dashboard's grade chart no longer breaks over two lines.
 
 ## [1.15.0] - 2026-12-03
 
