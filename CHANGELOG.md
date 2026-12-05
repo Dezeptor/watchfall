@@ -2,6 +2,20 @@
 
 All notable changes to Watchfall. Each release section becomes the release notes on https://github.com/Dezeptor/watchfall/releases (the release workflow copies the section whose heading matches the version tag). Write for customers: what changed for them, in plain language.
 
+## [Unreleased]
+
+## [1.17.0] - 2026-12-05
+
+Hostname discovery finds the sites under your domains, and Statistics shows every grade change with its time.
+
+### New
+- **Grades that got better (Statistics, Pro):** next to "Grades that got worse", a list of every scan in the last 30 days that got a higher grade than the scan before, with the old and new grade and when, newest first.
+- **Hostname discovery (Pro):** a new Discovery page in the menu. Add the domains you own ("Add root domain"), and Watchfall looks once a day for hostnames under them that it does not scan yet: in public certificate logs, in certificates it already scanned, and among common names such as www or mail, or read all names from Cloudflare with a read-only token, including those behind a wildcard certificate (the token is stored encrypted, never shown again and not included in backups). Every name is checked in DNS only; the sites themselves are not contacted. Each domain gets a card with what was found: tick the new names and click "Add selected" to scan them, hide the ones you do not care about (and show them again later), or let Watchfall add new names automatically (up to 50 per domain a day). The card also says which names were skipped and why, warns when a wildcard certificate hides names, and offers "Paste names" to copy the names from your DNS provider's page or a DNS export file. "Check now" looks again at once, and you can get an e-mail when new names turn up. Up to 50 domains with up to 2,000 names each; shared domains such as co.uk or github.io cannot be added. Only admins can change anything; other users can see the results.
+
+### Fixed
+- **Statistics:** "Grades that got worse" and "Grades that got better" now list every grade change of the last 30 days with its day and time, compared with the scan right before it. A host that dropped in the morning and was fixed in the afternoon shows in both lists. Before, only the latest scan day was compared with the day before, so changes within one day were lost. Changes are recorded from this version on. The "Grades got worse" tile counts the hosts with a drop.
+- **Statistics:** "Top Scanned Hostnames" no longer lists deleted hostnames, which could take places from the hosts you still have.
+
 ## [1.16.0] - 2026-12-04
 
 Easier certificate monitoring, and certificate expiry for your own tools through the API.
