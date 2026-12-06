@@ -4,6 +4,12 @@ All notable changes to Watchfall. Each release section becomes the release notes
 
 ## [Unreleased]
 
+## [1.18.0] - 2026-12-06
+
+### New
+- **Chat alerts (Pro):** Watchfall can now post its alerts to Discord, Slack, Microsoft Teams, or any address as a general webhook (for Home Assistant, n8n, ntfy and the like), as well as e-mailing them. Add a channel under Settings → Notifications: paste the channel's webhook link, choose what it should send (a grade got worse or better, a certificate expires soon, a new actively exploited vulnerability, Discovery found new names, a schedule round finished, a scan failed) and click "Send test message". Each channel shows whether its last message got through. Messages are short, with the Watchfall logo, a coloured edge, the grade change or days left in large text with coloured squares (a coloured grade box in Teams), and a link to the report or to Watchfall when the public address is set; the full report is never sent. At most 30 messages per channel an hour (more are joined into one), and a failed message is tried again three times. Links are stored encrypted, never shown again and not included in backups (paste them again after a restore). A general webhook can reach a machine on your own network only when its address is in Settings → Scanner → Allowed internal networks. Only admins can see and change the channels.
+- **Certificate monitoring: "expires today":** on a certificate's last day (less than 24 hours left), Watchfall now sends a critical alert, "expires today", by e-mail and chat, even when the monitor's alert steps are set lower. Before, no alert was sent on the last day.
+
 ## [1.17.0] - 2026-12-05
 
 Hostname discovery finds the sites under your domains, and Statistics shows every grade change with its time.

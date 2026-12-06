@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Version 1.2, valid from 5 December 2026**
+**Version 1.3, valid from 6 December 2026**
 
 This policy explains which personal data we process in connection with Watchfall, our website and our shop, and what rights you have.
 
@@ -13,10 +13,11 @@ This policy explains which personal data we process in connection with Watchfall
 Watchfall runs on **your** servers. Everything you put into it, such as user accounts, e-mail addresses, hostnames, scan reports, settings and backups, stays on your servers. **We do not receive any of it.** Watchfall has no telemetry and no licence server.
 
 - For personal data stored in your Watchfall installation, **you** (or your organisation) are the data controller. We do not process it on your behalf.
-- **Optional outgoing requests:** the only optional outgoing requests are the update check, the vulnerability list update and hostname discovery. All are off until an administrator switches them on. Each request carries the Watchfall version number in its User-Agent header and the technical information that every web request carries, such as your server's IP address; it contains nothing else about your Watchfall installation. The services below process the requests under their own privacy statements; we receive nothing.
+- **Optional outgoing requests:** the only optional outgoing requests are the update check, the vulnerability list update, hostname discovery and chat alerts. All are off until an administrator switches them on. Each request carries the Watchfall version number in its User-Agent header and the technical information that every web request carries, such as your server's IP address; apart from the chat alert messages described below, it contains nothing else about your Watchfall installation. The services below process the requests under their own privacy statements; we receive nothing.
   - **Update check:** if an administrator switches it on, Watchfall asks GitHub, Inc. for the newest Watchfall release once a day, shortly after each start, and when an administrator clicks "Check now".
   - **Vulnerability list update (Pro):** if an administrator switches it on, Watchfall downloads the newest list of known vulnerabilities from GitHub, Inc. once a day, shortly after each start, and when an administrator clicks "Update now".
   - **Hostname discovery (Pro):** if an administrator adds a root domain under Discovery and leaves "Public sources" on, Watchfall sends that domain name to the public certificate log search crt.sh (operated by Sectigo Limited) when the domain is added, once a day, and when an administrator clicks "Check now". Watchfall then looks up in DNS, through the DNS servers your server uses, the names it found, a short list of common names under the domain (such as www and mail), one random name to detect wildcard DNS, and any names an administrator pastes in. If an administrator connects the domain's DNS provider (currently Cloudflare, Inc.) with a read-only token, Watchfall also reads the domain's DNS records from that provider's API when the connection is made, once a day and on "Check now", under the administrator's own Cloudflare account. The token is stored encrypted in your installation and is not included in backups.
+  - **Chat alerts (Pro):** if an administrator adds a channel under Settings → Notifications, Watchfall sends the alerts the administrator chose for it to the webhook address the administrator entered, at a chat service such as Discord, Slack or Microsoft Teams, or at any other address. A message can contain hostnames, grades, certificate expiry dates, vulnerability identifiers, the reason a scan failed, the name of a schedule and a link to your Watchfall. You choose that service and it processes the messages under your own agreement with it; we receive nothing. The webhook address is stored encrypted in your installation and is not included in backups.
 - **Downloads:** when you download Watchfall from GitHub, GitHub processes your request under its own privacy statement. We do not receive download statistics that identify you.
 
 ## 3. Buying Pro
