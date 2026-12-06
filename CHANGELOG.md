@@ -4,6 +4,12 @@ All notable changes to Watchfall. Each release section becomes the release notes
 
 ## [Unreleased]
 
+## [1.18.1] - 2026-12-06
+
+### Fixed
+- **Chat alerts use your time format:** times in Discord, Slack and Teams messages now follow the date and time formats in Settings (for example 24 hours) and the server's time zone, as the e-mails do. Before, the times were in UTC and Discord added its own time in each reader's format (for example 9:31 PM).
+- **Scans that stop partway now count as failed:** when testssl.sh gives up in the middle of a scan (for example "repeated TCP connect problems (connect timeout), giving up" because the server stopped answering), the scan is now shown as **Scan failed** with that reason, instead of a finished report with the grade N/A. The host keeps its last real grade, Statistics and the grade change list record nothing for that scan, and "scan failed" alerts are sent as for other failed scans.
+
 ## [1.18.0] - 2026-12-06
 
 ### New
