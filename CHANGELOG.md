@@ -4,6 +4,13 @@ All notable changes to Watchfall. Each release section becomes the release notes
 
 ## [Unreleased]
 
+## [1.19.0] - 2026-12-07
+
+### Changed
+- **Vulnerabilities page (Pro) shows what needs action first:** only hosts with known vulnerabilities are listed, most urgent first, each as one line you can unfold that shows both its actively exploited and possible counts. The top shows how many hosts are affected and a short explanation of the labels: **Actively exploited** (attackers use it now) and **Possible** (the version is affected, no known attacks), and severity from Critical to Low (how bad it is, score 0–10). Each vulnerability is on its own line with its severity, score and a short description. With more than 5 such hosts they start folded, and you can filter ("All hosts" with the number of hosts; "Actively exploited" and "Possible" with the number of vulnerabilities, the same numbers as the dashboard tile; a host with both kinds is under both) and search by host name. All other hosts are summed up in one line ("42 hosts without known vulnerabilities") with a Show button for a short, scrolling list. With no findings at all, the page says so in a green box.
+- **A tidier Settings page:** a menu on the left groups the pages (General, Scanning, Alerts, Access, System) and shows one page at a time, with a search box that also finds words inside the pages (for example "discord", "2fa" or "cidr"). It opens on a new **Overview** that lists what needs attention, such as e-mail not set up, no backup in the last 7 days, an update available, the licence ending soon, a chat channel whose last message failed, or errors in the logs. A dot in the menu marks the same pages. **Users** and **Logs** moved from the side menu into Settings (Access › Users, System › Logs; the Logs page now also holds "Keep logs for"). A bar with Discard and Save appears when you change something. Some pages have clearer names: Chat notifications, Two-factor login and Password rules. On phones the menu becomes a "Page" list.
+- **Running scans on the dashboard:** with many scans queued, the card shows three and scrolls instead of growing down the page. Scans that are running come first, then the queue, and the card's header shows how many are active and how many are queued.
+
 ## [1.18.1] - 2026-12-06
 
 ### Fixed

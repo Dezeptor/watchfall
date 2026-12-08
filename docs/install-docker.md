@@ -187,7 +187,7 @@ Everything else stays: data, reports, users, 2FA. The `secrets/` folder is no lo
 
 Nothing to do in most cases. If `.env` has no `TOTP_ENCRYPTION_KEY`, Watchfall 1.7.x worked out the 2FA key from the database user and password. At the first start of the new version, Watchfall finds that key, checks that it reads your users' 2FA, and saves it in its data volume. From then on 2FA no longer depends on the database password.
 
-**If the log or the Logs page says "2FA key missing":** Watchfall found 2FA set up for some users but no key that can read it, so it refuses 2FA sign-ins and setups instead of guessing. Either set `TOTP_ENCRYPTION_KEY` in `.env` to the key the old version used (for 1.7.x without that variable: `<DB_PASSWORD>:<DB_USER>:watchfall-totp-v1` with your own values, or `<DB_PASSWORD>::watchfall-totp-v1` if your old `.env` had no `DB_USER`) and run `docker compose up -d`; or, as an admin, turn 2FA off for the affected users on the Users page and let them set it up again.
+**If the log or the Logs page (Settings → Logs) says "2FA key missing":** Watchfall found 2FA set up for some users but no key that can read it, so it refuses 2FA sign-ins and setups instead of guessing. Either set `TOTP_ENCRYPTION_KEY` in `.env` to the key the old version used (for 1.7.x without that variable: `<DB_PASSWORD>:<DB_USER>:watchfall-totp-v1` with your own values, or `<DB_PASSWORD>::watchfall-totp-v1` if your old `.env` had no `DB_USER`) and run `docker compose up -d`; or, as an admin, turn 2FA off for the affected users under Settings → Users and let them set it up again.
 
 On new installs (and older ones where nobody used 2FA yet) Watchfall creates its own 2FA key. A key created by the new version is not known to 1.7.x: after going back to 1.7.x, users who set up 2FA after the update use a backup code or have an admin turn their 2FA off.
 
@@ -231,7 +231,7 @@ As an admin, open **Settings → Backup** and click **Create backup**. Enter you
 - **This server's passwords and keys (and `.env`, if you have one) are not changed.** If the backup came from a server with a larger `BACKUP_MAX_BYTES`, set the same value here first (then `docker compose up -d`).
 - **Disk space:** during a restore the backup is on disk about three times (upload, check, unpacked reports). Make sure there is enough free space.
 - **Behind a reverse proxy:** the file is uploaded in pieces of 16 MB, so the proxy's upload limit must allow at least that (e.g. nginx `client_max_body_size 20m;`). If the proxy cuts the connection while restoring, the restore still finishes; the page waits and then shows the sign-in page.
-- **If the reports could not all be put in place:** the data is restored, and the message says some reports may be missing. The Logs page names two folders in the reports volume (`.restore-staging-…` with the restored reports, `.restore-old-…` with the previous ones); move the files by hand or ask for support.
+- **If the reports could not all be put in place:** the data is restored, and the message says some reports may be missing. The Logs page (Settings → Logs) names two folders in the reports volume (`.restore-staging-…` with the restored reports, `.restore-old-…` with the previous ones); move the files by hand or ask for support.
 
 ### Moving to a new server
 

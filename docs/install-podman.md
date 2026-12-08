@@ -67,7 +67,7 @@ As an admin, open **Settings → Backup** and click **Create backup**. Enter you
 - **Afterwards:** everyone must sign in again. 2FA keeps working (it is moved over to this server's key). A user whose 2FA could not be included in the backup signs in with a backup code, or an admin turns their 2FA off.
 - **`~/.config/watchfall/` is not changed.** If the backup came from a server with a larger `BACKUP_MAX_BYTES`, set the same value in `~/.config/watchfall/app.env` first (then `./scripts/watchfall-podman.sh stop` and `start`).
 - **Disk space:** during a restore the backup is on disk about three times (upload, check, unpacked reports). Make sure there is enough free space.
-- **If the reports could not all be put in place:** the data is restored, and the message says some reports may be missing. The Logs page names two folders in the reports volume (`.restore-staging-…` with the restored reports, `.restore-old-…` with the previous ones); move the files by hand or ask for support.
+- **If the reports could not all be put in place:** the data is restored, and the message says some reports may be missing. The Logs page (Settings → Logs) names two folders in the reports volume (`.restore-staging-…` with the restored reports, `.restore-old-…` with the previous ones); move the files by hand or ask for support.
 
 ### Moving to a new machine
 
