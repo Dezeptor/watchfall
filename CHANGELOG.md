@@ -4,6 +4,11 @@ All notable changes to Watchfall. Each release section becomes the release notes
 
 ## [Unreleased]
 
+## [1.20.0] - 2026-12-10
+
+### New
+- **Ready for the new Pro plans by number of hostnames:** Watchfall now understands Pro licences for a set number of hostnames (Pro 25, Pro 100, Pro 250) next to Unlimited. Settings → Licence shows how many of them are in use and offers an **Upgrade** button; an upgrade during the year costs only the difference. When the limit is reached, every hostname you already have keeps being scanned and new ones are refused with a short message, as in the Free edition. Your current Pro licence keeps working without any limit until it is renewed. Licences for a set number of hostnames need this version or newer.
+
 ## [1.19.0] - 2026-12-07
 
 ### Changed
