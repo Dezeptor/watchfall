@@ -31,7 +31,7 @@ This repository contains everything you need to **install and run** Watchfall, p
 |---|---|---|
 | Manual scans, reports, report e-mail | ✓ | ✓ |
 | Certificate expiry monitors | 5 | unlimited |
-| Hostnames | 5 at a time | unlimited |
+| Hostnames | 5 at a time | by plan (25, 100, 250 or unlimited) |
 | Users | 1 admin + 1 user | unlimited |
 | Scheduled scans with e-mails | | ✓ |
 | Statistics and weekly summary e-mail | | ✓ |
@@ -51,6 +51,10 @@ Website: [watchfall.com](https://watchfall.com) · Contact: [contact@watchfall.c
 - **Rootless Podman** (e.g. SteamOS / any Linux): [docs/install-podman.md](docs/install-podman.md)
 
 Run Watchfall behind HTTPS when it is reachable by others.
+
+## Using Watchfall
+
+The [user guide](docs/user-guide.md) explains each page: Dashboard, reports, Cert Monitor, Discovery, Vulnerabilities (decisions and deadlines), scheduled scans, statistics, settings and chat notifications.
 
 ## API (Pro)
 
