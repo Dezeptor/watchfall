@@ -1,6 +1,6 @@
 # Install Watchfall with Docker Compose
 
-Watchfall runs as three containers: the database (`watchfall-db`, PostgreSQL 16), the web app (`watchfall-app`) and the scanner (`watchfall-scanner`, testssl.sh). The images are downloaded from GitHub's container registry (`ghcr.io/dezeptor/watchfall`); nothing is built on your server. It runs on Intel/AMD and 64-bit ARM servers (e.g. a Raspberry Pi 4/5 with a 64-bit OS).
+Watchfall runs as three containers: the database (`watchfall-db`, PostgreSQL 16), the web app (`watchfall-app`) and the scanner (`watchfall-scanner`, testssl.sh), plus a small setup container (`watchfall-setup`) that runs once at each start. The images are downloaded from GitHub's container registry (`ghcr.io/dezeptor/watchfall`); nothing is built on your server. It runs on Intel/AMD and 64-bit ARM servers (e.g. a Raspberry Pi 4/5 with a 64-bit OS).
 
 **Security by design:** no container gets access to the Docker socket; app and scanner run as non-root users with read-only filesystems and no Linux capabilities; the database is not published to your network; the scanner only gets a shared token, never your passwords. Passwords and keys are created on your server at the first start and are never shown.
 
@@ -31,9 +31,18 @@ They are included when you copy the volumes (see [Backup](#backup)). They are **
 
 > **Never delete the `watchfall_*` volumes** (and do not use `docker compose down -v`): they hold your data, your reports and the generated passwords. Without the secret volumes Watchfall can no longer open its own database. To move to a new server, use Settings → Backup instead (see [Moving to a new server](#moving-to-a-new-server)).
 
+### What is in `docker-compose.yml`
+
+- **`watchfall-db`** (PostgreSQL): reachable only by the app, over an internal network; it is not published to your network. For admin access: `docker exec -it watchfall-db psql -U watchfall watchfall`.
+- **`watchfall-scanner`** (testssl.sh): read-only, no Linux capabilities, no privilege escalation, at most 512 processes, 2 CPUs and 2 GB of memory (scans use a 1 GB temporary folder within that). Its only volume is its token, read-only. It can reach the internet (to scan) and the app, but not the database. It gets 30 seconds to stop running scans cleanly.
+- **`watchfall-setup`**: runs once at every `docker compose up`, then stops (see [First install](#first-install)). It hands old data volumes to the app's non-root user (uid 1000) when needed and creates the database password and scanner token if missing. It has no network and only the rights it needs for that.
+- **`watchfall-app`** (the web UI): runs as a non-root user with a read-only filesystem and no Linux capabilities, so `PORT` must be 1024 or higher. It keeps its own data (settings, scan state, debug logs, keys) in `watchfall_app_data`.
+- **Networks:** `frontend` (the published port and all of the app's outgoing connections: e-mail, chat alerts, the update check, Discovery and the vulnerability list), `backend` (app ↔ database only), `scan_control` (app ↔ scanner only) and `scan_egress` (scanner → the hosts it scans). Only `frontend` and `scan_egress` reach outside.
+- **Developers:** `docker-compose.build.yml` builds the images from source instead of pulling them.
+
 ### Advanced: an optional `.env` file
 
-Every setting can also be put in a file `.env` next to `docker-compose.yml` (one `NAME=value` per line, `chmod 600 .env`); a value there overrides the default in `docker-compose.yml`. That way you can replace `docker-compose.yml` with a newer one without editing it again. Installs from 1.7.x and earlier already have such a file; it keeps working.
+Every setting can also be put in a file `.env` next to `docker-compose.yml` (one `NAME=value` per line, `chmod 600 .env`); a value there overrides the default in `docker-compose.yml`. That way you can replace `docker-compose.yml` with a newer one without editing it again. Installs from 1.7.x and earlier already have such a file; it keeps working. To update, replace `docker-compose.yml` and run `docker compose pull && docker compose up -d` (see [Upgrade](#upgrade)).
 
 ## Settings
 
